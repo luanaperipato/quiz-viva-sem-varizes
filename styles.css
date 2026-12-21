@@ -172,6 +172,17 @@ body {
   background: var(--color-primary-dark);
 }
 
+/* Teste: botões "Confirmar" e "Próxima pergunta" em vermelho */
+#btn-confirm,
+#btn-next {
+  background: var(--color-incorrect);
+}
+
+#btn-confirm:hover:not(:disabled),
+#btn-next:hover {
+  background: #B83737;
+}
+
 .answer-options {
   display: flex;
   flex-direction: column;
@@ -308,6 +319,18 @@ body {
 
 .icon-whatsapp {
   flex-shrink: 0;
+}
+
+/* Celular: título e subtítulo da abertura maiores */
+@media (max-width: 639px) {
+  #intro-heading {
+    font-size: 34px;
+    line-height: 1.2;
+  }
+
+  #intro-text {
+    font-size: 20px;
+  }
 }
 
 @media (min-width: 640px) {

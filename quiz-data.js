@@ -5,13 +5,13 @@
 const QUIZ_DATA = {
   title: "Quiz: O que suas pernas estão tentando lhe dizer?",
   intro: {
-    heading: "Descubra o que suas pernas estão tentando lhe dizer e conheça as possibilidades de tratamento.",
-    text: "Faça o teste de apenas 3 perguntas e saiba informações personalizadas sobre suas varizes.",
+    heading: "Você tem varizes?",
+    text: "3 perguntas que vão ajudar na decisão do seu tratamento.",
     cta: "Fazer o teste agora"
   },
   questions: [
     {
-      text: "Qual destas situações mais se parece com o que você observa nas suas pernas ou no seu rosto?",
+      text: "Qual caso mais se parece com o seu?",
       imagesInOptions: true,
       options: [
         {
@@ -40,19 +40,19 @@ const QUIZ_DATA = {
           label: "Não tenho varizes aparentes, mas sinto desconforto (inchaço ou sensação de pernas pesadas)",
           image: "assets/quiz/p1-d.jpg",
           responseTitle: "Sintomas sem varizes aparentes",
-          response: "Nem todo problema circulatório é visível! Cansaço, peso e inchaço podem indicar alterações no funcionamento dos vasos mais profundos, inclusive nas safenas.\n\nUma avaliação vascular permite investigar a origem desses sintomas e identificar as possibilidades de tratamento. Inclusive, dentro da própria consulta, com a utilização de tecnologias como o ultrassom, o VeinViewer e a luz de LED, já é possível diagnosticar de imediato. Agende sua avaliação com Dr. Emerson Henrique!"
+          response: "Nem todo problema circulatório é visível! Cansaço, peso e inchaço podem indicar alterações no funcionamento dos vasos mais profundos, inclusive nas safenas.\n\nUma avaliação vascular permite investigar a origem desses sintomas e identificar as possibilidades de tratamento, inclusive dentro da própria consulta: com a utilização de tecnologias como o ultrassom, o VeinViewer e a luz de LED, já é possível diagnosticar de imediato. Agende sua avaliação com Dr. Emerson Henrique!"
         },
         {
           letter: "E",
-          label: "Vasinhos aparentes (telangiectasias)",
+          label: "Vasinhos aparentes (teleangiectasias)",
           image: "assets/quiz/p1-e.jpg",
-          responseTitle: "Vasinhos aparentes (telangiectasias)",
-          response: "Esses pequenos vasinhos podem estar relacionados a veias nutridoras que não são visíveis. Por isso, é importante investigar a origem do problema antes de tratar apenas o que aparece na pele.\n\nUm grande diferencial dos protocolos do Dr. Emerson Henrique é este: ter tecnologias e métodos por ele aprimorados para tratar não só o que está sendo visto a olho nu."
+          responseTitle: "Vasinhos aparentes (teleangiectasias)",
+          response: "Esses pequenos vasinhos podem estar relacionados a veias nutridoras que não são visíveis. Por isso, é importante investigar a origem do problema antes de tratar apenas o que aparece na pele. Um grande diferencial dos protocolos do Dr. Emerson é este: ter tecnologias e métodos por ele aprimorados para tratar não só o que está sendo visto a olho nu.\n\nAgende seu atendimento com Dr. Emerson Henrique!"
         }
       ]
     },
     {
-      text: "Na sua opinião, qual seria a melhor forma de tratar as suas varizes?",
+      text: "Na sua opinião, qual seria o melhor tratamento para as suas varizes?",
       imagesInOptions: false,
       options: [
         {
@@ -74,14 +74,14 @@ const QUIZ_DATA = {
           label: "Tratamento com laser.",
           image: "assets/quiz/p2-c.jpg",
           responseTitle: "Laser",
-          response: "O laser revolucionou o tratamento das varizes, mas nem todos os casos podem ser resolvidos exclusivamente com essa tecnologia.\n\nA associação de técnicas pode ser necessária para um resultado mais completo, bem como a escolha dos parâmetros adequados para cada tipo de varizes. A escolha começa com uma avaliação médica. Agende sua consulta com o especialista Dr. Emerson Henrique!"
+          response: "Hoje, em 80% dos casos, conseguimos resolver somente com o uso de laser, seja com o endolaser (trata o vaso diretamente por dentro), seja com o laser transdérmico (pela superfície da pele, até o vaso doente).\n\nA associação de técnicas pode ser necessária para um resultado mais completo. A escolha começa com uma avaliação médica. Agende sua consulta com o especialista Dr. Emerson Henrique!"
         },
         {
           letter: "D",
           label: "Cirurgia convencional, utilizando meu plano de saúde.",
           image: "assets/quiz/p2-d.jpg",
           responseTitle: "Cirurgia pelo convênio",
-          response: "Hoje existem alternativas modernas à cirurgia convencional, que tem como maior ponto limitante, quando o assunto é varizes, um tempo bem maior de repouso, internação e cortes.\n\nO tratamento de varizes que tem cobertura pelos planos de saúde é a cirurgia tradicional. Conheça as possibilidades de tratamentos mais modernos e de planejamento financeiro. Agende seu diagnóstico e tratamento com Dr. Emerson Henrique!"
+          response: "Hoje existem alternativas modernas à cirurgia convencional, que tem como maior ponto limitante, quando o assunto é varizes, um tempo bem maior de necessidade de repouso, internação e cortes.\n\nO tratamento de varizes que tem cobertura pelos planos de saúde é a cirurgia tradicional. Conheça as possibilidades de tratamento com melhores resultados e faça um orçamento personalizado. Agende seu diagnóstico e tratamento com Dr. Emerson Henrique!"
         },
         {
           letter: "E",
@@ -93,43 +93,40 @@ const QUIZ_DATA = {
       ]
     },
     {
-      text: "O que mais preocupa você quando pensa em tratar suas varizes?",
+      text: "Qual o seu maior MEDO em relação ao tratamento das suas varizes?",
       imagesInOptions: false,
       options: [
         {
           letter: "A",
-          label: "Tenho medo de tratar e as varizes voltarem logo.",
-          image: "assets/quiz/p3-a.jpg",
+          label: "Delas voltarem logo.",
           responseTitle: "Medo de as varizes voltarem",
           response: "As varizes são uma doença crônica hereditária. Após um tratamento bem-sucedido, novas veias podem apresentar alterações ao longo do tempo.\n\nPor isso, o acompanhamento vascular é fundamental para minimizar o surgimento de novas varizes e preservar os resultados alcançados. No método Viva Sem Varizes, o cuidado continua após o procedimento. Agende sua avaliação!"
         },
         {
           letter: "B",
-          label: "Tenho medo de sentir dor durante o tratamento.",
+          label: "De sentir dor durante o tratamento.",
+          // Foto do óxido nitroso (Rotamix): salvar como assets/quiz/p3-b.jpg
           image: "assets/quiz/p3-b.jpg",
           responseTitle: "Medo de sentir dor",
           response: "Seu conforto também faz parte do tratamento! Na Viva Sem Varizes, contamos com o Rotamix, que utiliza óxido nitroso associado ao oxigênio para proporcionar mais conforto durante os procedimentos e tornar o momento do tratamento uma experiência muito diferente do que muitas pessoas tiveram.\n\nConheça essa possibilidade. Agende sua avaliação!"
         },
         {
           letter: "C",
-          label: "Tenho medo de o plano de saúde não autorizar ou não cobrir meu tratamento.",
-          image: "assets/quiz/p3-c.jpg",
+          label: "O plano de saúde não autorizar ou não cobrir meu tratamento.",
           responseTitle: "Medo do convênio não cobrir o tratamento",
-          response: "Existem alternativas modernas à cirurgia convencional, como os tratamentos a laser e alguns tipos de injetáveis esclerosantes. Essas tecnologias não têm cobertura pelos planos de saúde.\n\nEssas técnicas podem dispensar internação e oferecer uma recuperação quase imediata e retorno à rotina do paciente. Conheça as possibilidades. Agende sua avaliação!"
+          response: "Existem alternativas modernas à cirurgia convencional, como os tratamentos a laser e alguns tipos de injetáveis esclerosantes, com resultados muito superiores, mas essas tecnologias não têm cobertura pelos planos de saúde.\n\nEssas técnicas dispensam a internação e oferecem uma recuperação quase imediata e retorno à rotina do paciente. Conheça as possibilidades. Agende sua avaliação!"
         },
         {
           letter: "D",
-          label: "Tenho medo de ficar com manchas na pele depois do tratamento.",
-          image: "assets/quiz/p3-d.jpg",
+          label: "Ficar com manchas na pele depois do tratamento.",
           responseTitle: "Medo de manchas na pele",
-          response: "Algumas técnicas, como a espuma, podem provocar alterações de pigmentação, dependendo das características da pele de cada paciente.\n\nPor isso, avaliar o tipo de pele, as veias e a indicação do tratamento, bem como as tecnologias utilizadas, é fundamental para planejar a melhor abordagem e, consequentemente, um resultado estético melhor. Agende sua avaliação!"
+          response: "Algumas técnicas, como a espuma, podem provocar alterações de pigmentação, dependendo das características da pele de cada paciente.\n\nPor isso, avaliar o tipo de pele, as veias e a indicação do tratamento, bem como as tecnologias utilizadas no tratamento, é fundamental para planejar a melhor abordagem e, consequentemente, um resultado estético melhor. Agende sua avaliação!"
         },
         {
           letter: "E",
-          label: "Tenho medo de precisar ficar muitos dias afastado do trabalho e das minhas atividades.",
-          image: "assets/quiz/p3-e.jpg",
+          label: "Ficar muitos dias afastado do trabalho e das minhas atividades de lazer.",
           responseTitle: "Medo de ficar afastado das atividades",
-          response: "Hoje, muitas varizes podem ser tratadas com técnicas ambulatoriais, sem internação e com recuperação mais rápida que a cirurgia convencional.\n\nNa Viva Sem Varizes, oferecemos tratamentos que consideram também sua rotina e seu tempo de recuperação. Cuidar das pernas não precisa significar parar sua vida. Agende sua avaliação!"
+          response: "Dos protocolos do Dr. Emerson Henrique, 98% são executados com técnicas ambulatoriais, sem internação e com rápida recuperação.\n\nNa Viva Sem Varizes, oferecemos tratamentos que consideram também sua rotina e seu tempo de recuperação, concentrando os dias de atendimento e evitando diversas vindas ao consultório. Agende sua avaliação!"
         }
       ]
     }
