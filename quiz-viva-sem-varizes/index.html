@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz: O que suas pernas estão tentando lhe dizer? | Viva Sem Varizes</title>
+  <meta name="description" content="Faça o teste de apenas 3 perguntas e receba informações personalizadas sobre suas varizes com o Dr. Emerson Henrique." />
+  <meta property="og:title" content="Quiz: O que suas pernas estão tentando lhe dizer? | Viva Sem Varizes" />
+  <meta property="og:description" content="Faça o teste de apenas 3 perguntas e receba informações personalizadas sobre suas varizes com o Dr. Emerson Henrique." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vivasemvarizes.com.br/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <!--
+    Placeholder para pixel de rastreamento (Meta Pixel / GA4).
+    Ativar apenas quando houver campanha de anúncios direcionando para este quiz.
+
+    <script>
+      // Meta Pixel / GA4 snippet vai aqui
+    </script>
+  -->
+</head>
+<body>
+  <main class="quiz-app">
+    <header class="quiz-header">
+      <div class="quiz-brand">
+        <img class="quiz-logo" src="assets/logo-viva-sem-varizes.png" alt="Viva Sem Varizes" />
+      </div>
+      <div id="quiz-progress" class="quiz-progress">
+        <div class="quiz-progress-track">
+          <div id="quiz-progress-bar" class="quiz-progress-bar"></div>
+        </div>
+        <span id="quiz-progress-label" class="quiz-progress-label" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <section id="screen-intro" class="screen" aria-labelledby="intro-heading" tabindex="-1">
+      <h1 id="intro-heading"></h1>
+      <p id="intro-text"></p>
+      <button id="btn-start" class="btn btn-primary btn-fixed-bottom" type="button"></button>
+    </section>
+
+    <section id="screen-question" class="screen" hidden aria-labelledby="question-text" tabindex="-1">
+      <p id="question-eyebrow" class="eyebrow"></p>
+      <h2 id="question-text"></h2>
+      <div id="answer-options" class="answer-options" role="radiogroup" aria-labelledby="question-text"></div>
+      <button id="btn-confirm" class="btn btn-primary btn-fixed-bottom" type="button" disabled>Confirmar</button>
+    </section>
+
+    <section id="screen-response" class="screen" hidden aria-live="polite" aria-labelledby="response-heading" tabindex="-1">
+      <p id="response-eyebrow" class="eyebrow"></p>
+      <p id="response-choice" class="response-choice"></p>
+      <h2 id="response-heading"></h2>
+      <div id="response-text" class="response-text"></div>
+      <img id="response-image" class="response-image" alt="" hidden />
+      <button id="btn-next" class="btn btn-primary btn-fixed-bottom" type="button">Próxima pergunta</button>
+    </section>
+
+    <section id="screen-cta" class="screen" hidden aria-labelledby="cta-heading" tabindex="-1">
+      <h2 id="cta-heading"></h2>
+      <p id="cta-text"></p>
+      <a id="btn-whatsapp" class="btn btn-whatsapp btn-fixed-bottom" href="#" target="_blank" rel="noopener">
+        <svg class="icon-whatsapp" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M16.004 3C9.376 3 4 8.373 4 15c0 2.29.638 4.43 1.744 6.256L4 29l7.938-1.703A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.627 28 15S22.63 3 16.004 3Zm6.98 16.63c-.297.836-1.47 1.55-2.404 1.75-.64.137-1.475.246-4.287-.92-3.598-1.49-5.914-5.14-6.095-5.38-.174-.24-1.458-1.94-1.458-3.7 0-1.76.902-2.62 1.222-2.98.32-.36.7-.45.933-.45.233 0 .467.002.67.012.215.01.502-.082.786.6.297.71.998 2.45 1.084 2.63.088.18.146.39.03.63-.117.24-.176.39-.35.6-.174.21-.366.47-.523.63-.174.18-.356.375-.153.735.203.36.905 1.49 1.943 2.412 1.335 1.19 2.462 1.56 2.822 1.735.36.174.57.146.78-.088.21-.234.9-1.05 1.14-1.41.24-.36.48-.3.81-.18.33.12 2.1.99 2.46 1.17.36.18.6.27.687.42.087.15.087.87-.21 1.705Z"/>
+        </svg>
+        <span id="btn-whatsapp-label"></span>
+      </a>
+    </section>
+  </main>
+
+  <script src="quiz-data.js"></script>
+  <script src="quiz-logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
