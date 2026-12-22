@@ -1,5 +1,5 @@
 const assert = require("assert");
-const { summarizeAnswers, buildWhatsAppUrl } = require("../quiz-logic.js");
+const { summarizeAnswers, buildWhatsAppUrl, normalizePhone, isValidPhone, formatPhone } = require("../quiz-logic.js");
 const QUIZ_DATA = require("../quiz-data.js");
 
 // Estrutura dos dados: 3 perguntas, 5 opções (A–E) cada, todas com resposta
@@ -27,5 +27,15 @@ assert.strictEqual(
   "https://wa.me/5585991018504?text=Respostas%3A%201.%20B1",
   "URL should encode the message with the answers substituted"
 );
+
+// Telefone do formulário opcional
+assert.strictEqual(normalizePhone("(85) 99101-8504"), "85991018504");
+assert.strictEqual(normalizePhone("+55 85 99101-8504"), "85991018504", "country code is removed");
+assert.ok(isValidPhone("(85) 99101-8504"), "mobile with DDD is valid");
+assert.ok(isValidPhone("(85) 3333-4444"), "landline with DDD is valid");
+assert.ok(!isValidPhone("99101-8504"), "number without DDD is invalid");
+assert.strictEqual(formatPhone("85991018504"), "(85) 99101-8504");
+assert.strictEqual(formatPhone("8533334444"), "(85) 3333-4444");
+assert.strictEqual(formatPhone("859"), "(85) 9");
 
 console.log("All quiz-logic tests passed.");

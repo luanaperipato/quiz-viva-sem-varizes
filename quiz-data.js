@@ -136,6 +136,17 @@ const QUIZ_DATA = {
     text: "Agora que você conhece as possibilidades, o próximo passo é uma avaliação com o Dr. Emerson Henrique. Fale agora com a equipe e agende sua consulta.",
     buttonLabel: "Agendar avaliação"
   },
+  // Formulário opcional na tela final (nome + WhatsApp).
+  // endpoint: URL que recebe os contatos (ex.: Web App do Google Apps Script ligado a uma planilha).
+  // Enquanto estiver vazio, o formulário funciona na tela, mas os dados não são enviados a lugar nenhum.
+  leadForm: {
+    heading: "Quer saber mais sobre os tratamentos?",
+    text: "Deixe seu nome e WhatsApp que a nossa equipe entra em contato com você.",
+    buttonLabel: "Quero receber contato",
+    successMessage: "Pronto! Recebemos seus dados e em breve a equipe vai falar com você.",
+    errorMessage: "Não foi possível enviar agora. Tente novamente ou chame no WhatsApp.",
+    endpoint: "https://script.google.com/macros/s/AKfycbyYnWuVKPVqg44_mEDvAPffpcKWVBFJSjqw3ima_DKsAErAo5o2ngV8ZIK4PYr5utNFag/exec"
+  },
   whatsapp: {
     phone: "5585991018504",
     messageTemplate: "Olá! Fiz o quiz da Viva Sem Varizes e gostaria de agendar uma avaliação.\n\nMinhas respostas:\n{answers}"

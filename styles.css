@@ -303,6 +303,89 @@ body {
   background: #1DA851;
 }
 
+.lead-form {
+  margin-top: 24px;
+  padding: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.screen .lead-heading {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.screen .lead-text {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.lead-field {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lead-field input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-bg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-text);
+}
+
+.lead-field input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+}
+
+.screen .lead-message {
+  margin: 0;
+  font-size: 14px;
+}
+
+.screen .lead-message:empty {
+  display: none;
+}
+
+.screen .lead-message.is-error {
+  color: var(--color-incorrect);
+}
+
+.screen .lead-message.is-success {
+  color: var(--color-correct);
+  font-weight: 600;
+}
+
+.btn-secondary {
+  margin-top: 12px;
+  background: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #EEF3FB;
+}
+
+.lead-form.is-sent .lead-field,
+.lead-form.is-sent .lead-text,
+.lead-form.is-sent .btn-secondary {
+  display: none;
+}
+
 .btn-fixed-bottom {
   position: fixed;
   left: 50%;
