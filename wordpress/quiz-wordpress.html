@@ -1,0 +1,482 @@
+<!-- Quiz Viva Sem Varizes: cole TUDO isto em um bloco "HTML personalizado" do WordPress. -->
+<!-- Gerado por tools/gerar-wordpress.ps1. Não edite aqui: altere os arquivos do quiz e gere de novo. -->
+<div id="vsv-quiz"></div>
+<script data-no-optimize="1" data-no-minify="1" data-no-defer="1" data-cfasync="false" nowprocket>
+(function () {
+var host = document.getElementById("vsv-quiz");
+if (!host || host.shadowRoot) return;
+var fonts = document.createElement("link");
+fonts.rel = "stylesheet";
+fonts.href = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap";
+document.head.appendChild(fonts);
+var pageStyle = document.createElement("style");
+pageStyle.textContent = "html, body { overflow-x: hidden; overflow-x: clip; }\n#vsv-quiz { display: block; width: 100vw !important; max-width: 100vw !important; margin: 0 0 0 calc(50% - 50vw) !important; padding: 0 !important; }\nbody.admin-bar #vsv-quiz { --vsv-admin-bar: 32px; }\n@media (max-width: 782px) { body.admin-bar #vsv-quiz { --vsv-admin-bar: 46px; } }\n@media (max-width: 600px) { body.admin-bar #vsv-quiz { --vsv-admin-bar: 0px; } }";
+document.head.appendChild(pageStyle);
+var QUIZ_ROOT = host.attachShadow({ mode: "open" });
+QUIZ_ROOT.innerHTML = "\u003cstyle>" + ":host {\n  --color-primary: #2554A5;\n  --color-primary-dark: #1B3E80;\n  --color-accent: #E85D4E;\n  --color-bg: #FAF8F4;\n  --color-surface: #FFFFFF;\n  --color-text: #1F2937;\n  --color-text-muted: #6B7280;\n  --color-border: #E5E1D8;\n  --color-correct: #2E9E5B;\n  --color-incorrect: #D94848;\n  --color-orange: #F2994A;\n  --color-yellow: #F2C94C;\n  --radius: 16px;\n  --radius-pill: 999px;\n  --radius-card: 12px;\n  --shadow-card: 0 1px 3px rgba(31, 41, 55, 0.06), 0 8px 24px rgba(31, 41, 55, 0.05);\n  --font-body: \"Plus Jakarta Sans\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  --progress-height: 3px;\n}\n\n* {\n  box-sizing: border-box;\n}\n\n:host {\n  margin: 0;\n  font-family: var(--font-body);\n  background: var(--color-bg);\n  color: var(--color-text);\n  line-height: 1.5;\n}\n\n.quiz-app {\n  max-width: 480px;\n  margin: 0 auto;\n  min-height: 100vh;\n  min-height: 100svh;\n  padding: 100px 20px 40px;\n  display: flex;\n  flex-direction: column;\n}\n\n.quiz-header {\n  position: fixed;\n  top: 0;\n  left: 0;\n  right: 0;\n  z-index: 10;\n  padding: 12px 20px;\n  background: var(--color-bg);\n}\n\n.quiz-brand {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n\n.quiz-logo {\n  display: block;\n  height: 40px;\n  width: auto;\n}\n\n.quiz-progress {\n  margin-top: 12px;\n}\n\n.quiz-progress-track {\n  position: relative;\n  left: -20px;\n  width: calc(100% + 40px);\n  height: var(--progress-height);\n  background: var(--color-border);\n  overflow: hidden;\n}\n\n.quiz-progress-bar {\n  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-dark));\n  height: 100%;\n  width: 0%;\n  transition: width 0.35s ease;\n}\n\n.quiz-progress-label {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n.eyebrow {\n  margin: 0 0 8px;\n  font-size: 12px;\n  font-weight: 700;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  color: var(--color-text-muted);\n}\n\n.screen {\n  background: transparent;\n  padding: 0 0 96px;\n  flex: 1;\n  opacity: 1;\n  transition: opacity 0.3s ease;\n}\n\n.screen:focus {\n  outline: none;\n}\n\n.screen.is-entering {\n  opacity: 0;\n}\n\n.screen[hidden] {\n  display: none;\n}\n\n.screen h1,\n.screen h2 {\n  margin-top: 0;\n  color: var(--color-primary-dark);\n  font-size: 22px;\n  line-height: 1.3;\n}\n\n.screen p {\n  color: var(--color-text);\n  font-size: 16px;\n}\n\n.btn {\n  display: inline-block;\n  width: 100%;\n  padding: 14px 20px;\n  border: none;\n  border-radius: var(--radius-pill);\n  font-family: var(--font-body);\n  font-size: 16px;\n  font-weight: 600;\n  cursor: pointer;\n  text-align: center;\n  text-decoration: none;\n  box-sizing: border-box;\n  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;\n}\n\n.btn:disabled {\n  cursor: default;\n  opacity: 0.5;\n}\n\n.btn:active:not(:disabled) {\n  transform: scale(0.98);\n}\n\n.btn-primary {\n  background: var(--color-primary);\n  color: #FFFFFF;\n  margin-top: 16px;\n}\n\n.btn-primary:hover {\n  background: var(--color-primary-dark);\n}\n\n/* Teste: botões \"Confirmar\" e \"Próxima pergunta\" em vermelho */\n#btn-confirm,\n#btn-next {\n  background: var(--color-incorrect);\n}\n\n#btn-confirm:hover:not(:disabled),\n#btn-next:hover {\n  background: #B83737;\n}\n\n.answer-options {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  margin-top: 20px;\n}\n\n.btn-answer {\n  display: flex;\n  flex-direction: column;\n  align-items: stretch;\n  gap: 12px;\n  padding: 14px 16px;\n  background: var(--color-surface);\n  color: var(--color-text);\n  border: 1px solid var(--color-border);\n  border-radius: var(--radius-card);\n  text-align: left;\n  font-weight: 500;\n  box-shadow: var(--shadow-card);\n}\n\n.btn-answer:hover:not(:disabled) {\n  border-color: var(--color-primary);\n}\n\n.btn-answer.is-selected {\n  border-color: var(--color-primary);\n  background: #EEF3FB;\n}\n\n.answer-row {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n\n.answer-letter {\n  flex-shrink: 0;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 30px;\n  height: 30px;\n  border-radius: 50%;\n  border: 2px solid var(--color-border);\n  color: var(--color-primary-dark);\n  font-size: 14px;\n  font-weight: 700;\n  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;\n}\n\n.btn-answer.is-selected .answer-letter {\n  background: var(--color-primary);\n  border-color: var(--color-primary);\n  color: #FFFFFF;\n}\n\n.answer-label {\n  flex: 1;\n}\n\n.answer-image {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16 / 11;\n  object-fit: cover;\n  border-radius: 8px;\n}\n\n.response-image {\n  display: block;\n  width: 100%;\n  height: auto;\n  margin: 28px 0 24px;\n  border-radius: var(--radius-card);\n}\n\n.answer-image[hidden],\n.response-image[hidden] {\n  display: none;\n}\n\n.screen .response-choice {\n  margin: 0 0 14px;\n  padding: 10px 14px;\n  border-radius: var(--radius-card);\n  background: #EEF3FB;\n  color: var(--color-primary-dark);\n  font-size: 14px;\n  font-weight: 600;\n}\n\n.response-text p {\n  margin: 0 0 14px;\n}\n\n.highlight-name {\n  color: var(--color-primary);\n  font-weight: 700;\n}\n\n#cta-heading {\n  font-size: 28px;\n}\n\n.btn-whatsapp {\n  background: #25D366;\n  color: #FFFFFF;\n  margin-top: 20px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n}\n\n.btn-whatsapp:hover {\n  background: #1DA851;\n}\n\n.lead-form {\n  margin-top: 24px;\n  padding: 20px;\n  background: var(--color-surface);\n  border: 1px solid var(--color-border);\n  border-radius: var(--radius-card);\n  box-shadow: var(--shadow-card);\n}\n\n.screen .lead-heading {\n  margin: 0 0 4px;\n  font-size: 18px;\n  font-weight: 700;\n  color: var(--color-primary-dark);\n}\n\n.screen .lead-text {\n  margin: 0 0 16px;\n  font-size: 14px;\n  color: var(--color-text-muted);\n}\n\n.lead-field {\n  display: block;\n  margin-bottom: 12px;\n  font-size: 14px;\n  font-weight: 600;\n}\n\n.lead-field input {\n  display: block;\n  width: 100%;\n  margin-top: 6px;\n  padding: 12px 14px;\n  border: 1px solid var(--color-border);\n  border-radius: 10px;\n  background: var(--color-bg);\n  font-family: var(--font-body);\n  font-size: 16px;\n  color: var(--color-text);\n}\n\n.lead-field input:focus {\n  outline: none;\n  border-color: var(--color-primary);\n  background: var(--color-surface);\n}\n\n.screen .lead-message {\n  margin: 0;\n  font-size: 14px;\n}\n\n.screen .lead-message:empty {\n  display: none;\n}\n\n.screen .lead-message.is-error {\n  color: var(--color-incorrect);\n}\n\n.screen .lead-message.is-success {\n  color: var(--color-correct);\n  font-weight: 600;\n}\n\n.btn-secondary {\n  margin-top: 12px;\n  background: transparent;\n  color: var(--color-primary);\n  border: 2px solid var(--color-primary);\n}\n\n.btn-secondary:hover:not(:disabled) {\n  background: #EEF3FB;\n}\n\n.lead-form.is-sent .lead-field,\n.lead-form.is-sent .lead-text,\n.lead-form.is-sent .btn-secondary {\n  display: none;\n}\n\n.btn-fixed-bottom {\n  position: fixed;\n  left: 50%;\n  bottom: 20px;\n  transform: translateX(-50%);\n  width: min(440px, calc(100vw - 40px));\n  margin: 0;\n  z-index: 20;\n}\n\n.btn-fixed-bottom:active:not(:disabled) {\n  transform: translateX(-50%) scale(0.98);\n}\n\n.icon-whatsapp {\n  flex-shrink: 0;\n}\n\n/* Celular: título e subtítulo da abertura maiores */\n@media (max-width: 639px) {\n  #intro-heading {\n    font-size: 34px;\n    line-height: 1.2;\n  }\n\n  #intro-text {\n    font-size: 20px;\n  }\n}\n\n@media (min-width: 640px) {\n  .screen h1,\n  .screen h2 {\n    font-size: 26px;\n  }\n\n  .btn-fixed-bottom {\n    bottom: 48px;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .screen,\n  .quiz-progress-bar,\n  .btn,\n  .answer-letter {\n    transition: none !important;\n  }\n}\n\n/* Versão WordPress: mesmo layout do site normal (cabeçalho fixo e barra de ponta a ponta).\n   Quando a pessoa está logada, o cabeçalho desce para baixo da barra preta do WordPress. */\n:host {\n  display: block;\n}\n.quiz-header {\n  top: var(--vsv-admin-bar, 0px);\n}" + "\u003c/style>" + "\u003cmain class=\"quiz-app\">\n    \u003cheader class=\"quiz-header\">\n      \u003cdiv class=\"quiz-brand\">\n        \u003cimg class=\"quiz-logo\" data-src=\"assets/logo-viva-sem-varizes.png\" alt=\"Viva Sem Varizes\" />\n      \u003c/div>\n      \u003cdiv id=\"quiz-progress\" class=\"quiz-progress\">\n        \u003cdiv class=\"quiz-progress-track\">\n          \u003cdiv id=\"quiz-progress-bar\" class=\"quiz-progress-bar\">\u003c/div>\n        \u003c/div>\n        \u003cspan id=\"quiz-progress-label\" class=\"quiz-progress-label\" aria-hidden=\"true\">\u003c/span>\n      \u003c/div>\n    \u003c/header>\n\n    \u003csection id=\"screen-intro\" class=\"screen\" aria-labelledby=\"intro-heading\" tabindex=\"-1\">\n      \u003ch1 id=\"intro-heading\">\u003c/h1>\n      \u003cp id=\"intro-text\">\u003c/p>\n      \u003cbutton id=\"btn-start\" class=\"btn btn-primary btn-fixed-bottom\" type=\"button\">\u003c/button>\n    \u003c/section>\n\n    \u003csection id=\"screen-question\" class=\"screen\" hidden aria-labelledby=\"question-text\" tabindex=\"-1\">\n      \u003cp id=\"question-eyebrow\" class=\"eyebrow\">\u003c/p>\n      \u003ch2 id=\"question-text\">\u003c/h2>\n      \u003cdiv id=\"answer-options\" class=\"answer-options\" role=\"radiogroup\" aria-labelledby=\"question-text\">\u003c/div>\n      \u003cbutton id=\"btn-confirm\" class=\"btn btn-primary btn-fixed-bottom\" type=\"button\" disabled>Confirmar\u003c/button>\n    \u003c/section>\n\n    \u003csection id=\"screen-response\" class=\"screen\" hidden aria-live=\"polite\" aria-labelledby=\"response-heading\" tabindex=\"-1\">\n      \u003cp id=\"response-eyebrow\" class=\"eyebrow\">\u003c/p>\n      \u003cp id=\"response-choice\" class=\"response-choice\">\u003c/p>\n      \u003ch2 id=\"response-heading\">\u003c/h2>\n      \u003cdiv id=\"response-text\" class=\"response-text\">\u003c/div>\n      \u003cimg id=\"response-image\" class=\"response-image\" alt=\"\" hidden />\n      \u003cbutton id=\"btn-next\" class=\"btn btn-primary btn-fixed-bottom\" type=\"button\">Próxima pergunta\u003c/button>\n    \u003c/section>\n\n    \u003csection id=\"screen-cta\" class=\"screen\" hidden aria-labelledby=\"cta-heading\" tabindex=\"-1\">\n      \u003ch2 id=\"cta-heading\">\u003c/h2>\n      \u003cp id=\"cta-text\">\u003c/p>\n\n      \u003cform id=\"lead-form\" class=\"lead-form\" novalidate>\n        \u003cp id=\"lead-heading\" class=\"lead-heading\">\u003c/p>\n        \u003cp id=\"lead-text\" class=\"lead-text\">\u003c/p>\n        \u003clabel class=\"lead-field\">\n          \u003cspan>Nome\u003c/span>\n          \u003cinput id=\"lead-name\" name=\"nome\" type=\"text\" autocomplete=\"name\" placeholder=\"Seu nome\" />\n        \u003c/label>\n        \u003clabel class=\"lead-field\">\n          \u003cspan>WhatsApp\u003c/span>\n          \u003cinput id=\"lead-phone\" name=\"whatsapp\" type=\"tel\" inputmode=\"numeric\" autocomplete=\"tel-national\" placeholder=\"(85) 99999-9999\" maxlength=\"15\" />\n        \u003c/label>\n        \u003cp id=\"lead-message\" class=\"lead-message\" role=\"status\" aria-live=\"polite\">\u003c/p>\n        \u003cbutton id=\"btn-lead\" class=\"btn btn-secondary\" type=\"submit\">\u003c/button>\n      \u003c/form>\n      \u003ca id=\"btn-whatsapp\" class=\"btn btn-whatsapp btn-fixed-bottom\" href=\"#\" target=\"_blank\" rel=\"noopener\">\n        \u003csvg class=\"icon-whatsapp\" viewBox=\"0 0 32 32\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\">\n          \u003cpath fill=\"currentColor\" d=\"M16.004 3C9.376 3 4 8.373 4 15c0 2.29.638 4.43 1.744 6.256L4 29l7.938-1.703A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.627 28 15S22.63 3 16.004 3Zm6.98 16.63c-.297.836-1.47 1.55-2.404 1.75-.64.137-1.475.246-4.287-.92-3.598-1.49-5.914-5.14-6.095-5.38-.174-.24-1.458-1.94-1.458-3.7 0-1.76.902-2.62 1.222-2.98.32-.36.7-.45.933-.45.233 0 .467.002.67.012.215.01.502-.082.786.6.297.71.998 2.45 1.084 2.63.088.18.146.39.03.63-.117.24-.176.39-.35.6-.174.21-.366.47-.523.63-.174.18-.356.375-.153.735.203.36.905 1.49 1.943 2.412 1.335 1.19 2.462 1.56 2.822 1.735.36.174.57.146.78-.088.21-.234.9-1.05 1.14-1.41.24-.36.48-.3.81-.18.33.12 2.1.99 2.46 1.17.36.18.6.27.687.42.087.15.087.87-.21 1.705Z\"/>\n        \u003c/svg>\n        \u003cspan id=\"btn-whatsapp-label\">\u003c/span>\n      \u003c/a>\n    \u003c/section>\n  \u003c/main>";
+const QUIZ_DATA = {
+  imageBaseUrl: "https://vivasemvarizes.com.br/wp-content/uploads/2026/12/",
+  title: "Quiz: O que suas pernas estão tentando lhe dizer?",
+  intro: {
+    heading: "Você tem varizes?",
+    text: "3 perguntas que vão ajudar na decisão do seu tratamento.",
+    cta: "Fazer o teste agora"
+  },
+  questions: [
+    {
+      text: "Qual caso mais se parece com o seu?",
+      imagesInOptions: true,
+      options: [
+        {
+          letter: "A",
+          label: "Veias dilatadas na testa",
+          image: "assets/quiz/p1-a.jpg",
+          responseTitle: "Você sabia que as veias dilatadas na testa também podem ser tratadas?",
+          response: "As veias dilatadas nessa região da testa não têm comunicação direta com a circulação intracraniana, mas elas comprometem a autoestima e a harmonia da estética facial.\n\nConheça as possibilidades para eliminá-las. Agende sua avaliação!"
+        },
+        {
+          letter: "B",
+          label: "Varizes nutridoras",
+          image: "assets/quiz/p1-b.jpg",
+          responseTitle: "Varizes nutridoras",
+          response: "As varizes nutridoras alimentam uma gama de varizes superficiais e suas ramificações, além de favorecer o aparecimento de novos vasinhos. Se não forem tratadas adequadamente, podem contribuir para a evolução da doença e alterações na pele ao longo do tempo.\n\nExistem tratamentos modernos sem cirurgias para essas veias com excelentes resultados. Não espere o problema avançar. Agende seu atendimento com Dr. Emerson Henrique!"
+        },
+        {
+          letter: "C",
+          label: "Varizes grossas e salientes",
+          image: "assets/quiz/p1-c.jpg",
+          responseTitle: "Varizes grossas e salientes",
+          response: "Varizes calibrosas merecem atenção, pois podem estar associadas a complicações, como alteração da cor e espessura da pele (dermatite ocre) até lesões na pele (úlceras) e, principalmente, o aspecto estético devastador na autoestima (aspecto estufado e muito tortuoso do vaso).\n\nHoje, os tratamentos desse tipo de varizes são realizados sem internação, cirurgias ou cortes, com resultados muito bons. Agende sua avaliação com Dr. Emerson Henrique!"
+        },
+        {
+          letter: "D",
+          label: "Não tenho varizes aparentes, mas sinto desconforto (inchaço ou sensação de pernas pesadas)",
+          image: "assets/quiz/p1-d.jpg",
+          responseTitle: "Sintomas sem varizes aparentes",
+          response: "Nem todo problema circulatório é visível! Cansaço, peso e inchaço podem indicar alterações no funcionamento dos vasos mais profundos, inclusive nas safenas.\n\nUma avaliação vascular permite investigar a origem desses sintomas e identificar as possibilidades de tratamento, inclusive dentro da própria consulta: com a utilização de tecnologias como o ultrassom, o VeinViewer e a luz de LED, já é possível diagnosticar de imediato. Agende sua avaliação com Dr. Emerson Henrique!"
+        },
+        {
+          letter: "E",
+          label: "Vasinhos aparentes (teleangiectasias)",
+          image: "assets/quiz/p1-e.jpg",
+          responseTitle: "Vasinhos aparentes (teleangiectasias)",
+          response: "Esses pequenos vasinhos podem estar relacionados a veias nutridoras que não são visíveis. Por isso, é importante investigar a origem do problema antes de tratar apenas o que aparece na pele. Um grande diferencial dos protocolos do Dr. Emerson é este: ter tecnologias e métodos por ele aprimorados para tratar não só o que está sendo visto a olho nu.\n\nAgende seu atendimento com Dr. Emerson Henrique!"
+        }
+      ]
+    },
+    {
+      text: "Na sua opinião, qual seria o melhor tratamento para as suas varizes?",
+      imagesInOptions: false,
+      options: [
+        {
+          letter: "A",
+          label: "Aplicação de vasinhos (escleroterapia).",
+          image: "assets/quiz/p2-a.jpg",
+          responseTitle: "Aplicação de vasinhos",
+          response: "A aplicação é indicada para determinados tipos de vasinhos, mas muitas vezes não resolve o problema de forma efetiva por não atingir diretamente as veias nutridoras.\n\nA associação de diferentes tecnologias pode proporcionar um tratamento mais completo. Descubra o que é indicado para você. Agende sua avaliação!"
+        },
+        {
+          letter: "B",
+          label: "Tratamento com espuma.",
+          image: "assets/quiz/p2-b.jpg",
+          responseTitle: "Espuma",
+          response: "A espuma é uma importante ferramenta no tratamento das varizes, mas nem sempre deve ser utilizada isoladamente ou sem precauções adequadas de acompanhamento no pós-procedimento.\n\nDependendo do caso, pode ser substituída ou associada ao laser e a outras técnicas para alcançar melhores resultados. Agende sua avaliação!"
+        },
+        {
+          letter: "C",
+          label: "Tratamento com laser.",
+          image: "assets/quiz/p2-c.jpg",
+          responseTitle: "Laser",
+          response: "Hoje, em 80% dos casos, conseguimos resolver somente com o uso de laser, seja com o endolaser (trata o vaso diretamente por dentro), seja com o laser transdérmico (pela superfície da pele, até o vaso doente).\n\nA associação de técnicas pode ser necessária para um resultado mais completo. A escolha começa com uma avaliação médica. Agende sua consulta com o especialista Dr. Emerson Henrique!"
+        },
+        {
+          letter: "D",
+          label: "Cirurgia convencional, utilizando meu plano de saúde.",
+          image: "assets/quiz/p2-d.jpg",
+          responseTitle: "Cirurgia pelo convênio",
+          response: "Hoje existem alternativas modernas à cirurgia convencional, que tem como maior ponto limitante, quando o assunto é varizes, um tempo bem maior de necessidade de repouso, internação e cortes.\n\nO tratamento de varizes que tem cobertura pelos planos de saúde é a cirurgia tradicional. Conheça as possibilidades de tratamento com melhores resultados e faça um orçamento personalizado. Agende seu diagnóstico e tratamento com Dr. Emerson Henrique!"
+        },
+        {
+          letter: "E",
+          label: "Nunca tratei ou não sei qual tratamento seria o mais indicado.",
+          image: "assets/quiz/p2-e.jpg",
+          responseTitle: "Nunca tratei",
+          response: "Este é um ótimo momento para começar! As varizes são uma doença crônica e podem evoluir ao longo do tempo.\n\nUma avaliação precoce permite identificar as alterações e planejar o tratamento mais adequado, utilizando as tecnologias disponíveis. Não adie seu cuidado. Agende sua avaliação!"
+        }
+      ]
+    },
+    {
+      text: "Qual o seu maior MEDO em relação ao tratamento das suas varizes?",
+      imagesInOptions: false,
+      options: [
+        {
+          letter: "A",
+          label: "Delas voltarem logo.",
+          responseTitle: "Medo de as varizes voltarem",
+          response: "As varizes são uma doença crônica hereditária. Após um tratamento bem-sucedido, novas veias podem apresentar alterações ao longo do tempo.\n\nPor isso, o acompanhamento vascular é fundamental para minimizar o surgimento de novas varizes e preservar os resultados alcançados. No método Viva Sem Varizes, o cuidado continua após o procedimento. Agende sua avaliação!"
+        },
+        {
+          letter: "B",
+          label: "De sentir dor durante o tratamento.",
+          image: "assets/quiz/p3-b.jpg",
+          responseTitle: "Medo de sentir dor",
+          response: "Seu conforto também faz parte do tratamento! Na Viva Sem Varizes, contamos com o Rotamix, que utiliza óxido nitroso associado ao oxigênio para proporcionar mais conforto durante os procedimentos e tornar o momento do tratamento uma experiência muito diferente do que muitas pessoas tiveram.\n\nConheça essa possibilidade. Agende sua avaliação!"
+        },
+        {
+          letter: "C",
+          label: "O plano de saúde não autorizar ou não cobrir meu tratamento.",
+          responseTitle: "Medo do convênio não cobrir o tratamento",
+          response: "Existem alternativas modernas à cirurgia convencional, como os tratamentos a laser e alguns tipos de injetáveis esclerosantes, com resultados muito superiores, mas essas tecnologias não têm cobertura pelos planos de saúde.\n\nEssas técnicas dispensam a internação e oferecem uma recuperação quase imediata e retorno à rotina do paciente. Conheça as possibilidades. Agende sua avaliação!"
+        },
+        {
+          letter: "D",
+          label: "Ficar com manchas na pele depois do tratamento.",
+          responseTitle: "Medo de manchas na pele",
+          response: "Algumas técnicas, como a espuma, podem provocar alterações de pigmentação, dependendo das características da pele de cada paciente.\n\nPor isso, avaliar o tipo de pele, as veias e a indicação do tratamento, bem como as tecnologias utilizadas no tratamento, é fundamental para planejar a melhor abordagem e, consequentemente, um resultado estético melhor. Agende sua avaliação!"
+        },
+        {
+          letter: "E",
+          label: "Ficar muitos dias afastado do trabalho e das minhas atividades de lazer.",
+          responseTitle: "Medo de ficar afastado das atividades",
+          response: "Dos protocolos do Dr. Emerson Henrique, 98% são executados com técnicas ambulatoriais, sem internação e com rápida recuperação.\n\nNa Viva Sem Varizes, oferecemos tratamentos que consideram também sua rotina e seu tempo de recuperação, concentrando os dias de atendimento e evitando diversas vindas ao consultório. Agende sua avaliação!"
+        }
+      ]
+    }
+  ],
+  finalCta: {
+    heading: "Suas pernas merecem um cuidado personalizado.",
+    text: "Agora que você conhece as possibilidades, o próximo passo é uma avaliação com o Dr. Emerson Henrique. Fale agora com a equipe e agende sua consulta.",
+    buttonLabel: "Agendar avaliação"
+  },
+  leadForm: {
+    heading: "Quer saber mais sobre os tratamentos?",
+    text: "Deixe seu nome e WhatsApp que a nossa equipe entra em contato com você.",
+    buttonLabel: "Quero receber contato",
+    successMessage: "Pronto! Recebemos seus dados e em breve a equipe vai falar com você.",
+    errorMessage: "Não foi possível enviar agora. Tente novamente ou chame no WhatsApp.",
+    endpoint: "https://script.google.com/macros/s/AKfycbyYnWuVKPVqg44_mEDvAPffpcKWVBFJSjqw3ima_DKsAErAo5o2ngV8ZIK4PYr5utNFag/exec"
+  },
+  whatsapp: {
+    phone: "5585991018504",
+    messageTemplate: "Olá! Fiz o quiz da Viva Sem Varizes e gostaria de agendar uma avaliação.\n\nMinhas respostas:\n{answers}"
+  }
+};
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = QUIZ_DATA;
+}
+function summarizeAnswers(questions, answers) {
+  return questions
+    .map((question, index) => {
+      const option = question.options[answers[index]];
+      return option ? `${index + 1}. ${option.label}` : null;
+    })
+    .filter(Boolean)
+    .join("\n");
+}
+function buildWhatsAppUrl(phone, messageTemplate, answersSummary) {
+  const message = messageTemplate.replace("{answers}", answersSummary);
+  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+}
+function normalizePhone(value) {
+  const digits = String(value || "").replace(/\D/g, "");
+  return digits.length > 11 && digits.startsWith("55") ? digits.slice(2) : digits;
+}
+function isValidPhone(value) {
+  const digits = normalizePhone(value);
+  return digits.length === 10 || digits.length === 11;
+}
+function formatPhone(value) {
+  const digits = String(value || "").replace(/\D/g, "").slice(0, 11);
+  if (digits.length <= 2) return digits.length ? `(${digits}` : "";
+  const ddd = digits.slice(0, 2);
+  const rest = digits.slice(2);
+  const split = rest.length > 8 ? 5 : 4;
+  if (rest.length <= split) return `(${ddd}) ${rest}`;
+  return `(${ddd}) ${rest.slice(0, split)}-${rest.slice(split)}`;
+}
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { summarizeAnswers, buildWhatsAppUrl, normalizePhone, isValidPhone, formatPhone };
+}
+const quizRoot = typeof QUIZ_ROOT !== "undefined" ? QUIZ_ROOT : document;
+const state = {
+  currentQuestionIndex: 0,
+  answers: [],
+  selectedOption: null,
+  sessionId: null
+};
+const screens = {
+  intro: quizRoot.getElementById("screen-intro"),
+  question: quizRoot.getElementById("screen-question"),
+  response: quizRoot.getElementById("screen-response"),
+  cta: quizRoot.getElementById("screen-cta")
+};
+const els = {
+  progressBar: quizRoot.getElementById("quiz-progress-bar"),
+  progressLabel: quizRoot.getElementById("quiz-progress-label"),
+  introHeading: quizRoot.getElementById("intro-heading"),
+  introText: quizRoot.getElementById("intro-text"),
+  btnStart: quizRoot.getElementById("btn-start"),
+  questionEyebrow: quizRoot.getElementById("question-eyebrow"),
+  questionText: quizRoot.getElementById("question-text"),
+  answerOptions: quizRoot.getElementById("answer-options"),
+  btnConfirm: quizRoot.getElementById("btn-confirm"),
+  responseEyebrow: quizRoot.getElementById("response-eyebrow"),
+  responseChoice: quizRoot.getElementById("response-choice"),
+  responseHeading: quizRoot.getElementById("response-heading"),
+  responseImage: quizRoot.getElementById("response-image"),
+  responseText: quizRoot.getElementById("response-text"),
+  btnNext: quizRoot.getElementById("btn-next"),
+  ctaHeading: quizRoot.getElementById("cta-heading"),
+  ctaText: quizRoot.getElementById("cta-text"),
+  btnWhatsapp: quizRoot.getElementById("btn-whatsapp"),
+  btnWhatsappLabel: quizRoot.getElementById("btn-whatsapp-label"),
+  leadForm: quizRoot.getElementById("lead-form"),
+  leadHeading: quizRoot.getElementById("lead-heading"),
+  leadText: quizRoot.getElementById("lead-text"),
+  leadName: quizRoot.getElementById("lead-name"),
+  leadPhone: quizRoot.getElementById("lead-phone"),
+  leadMessage: quizRoot.getElementById("lead-message"),
+  btnLead: quizRoot.getElementById("btn-lead")
+};
+const HIGHLIGHT_NAME = "Dr. Emerson Henrique";
+function appendWithHighlight(parent, text) {
+  text.split(HIGHLIGHT_NAME).forEach((chunk, index, chunks) => {
+    parent.appendChild(document.createTextNode(chunk));
+    if (index < chunks.length - 1) {
+      const strong = document.createElement("strong");
+      strong.className = "highlight-name";
+      strong.textContent = HIGHLIGHT_NAME;
+      parent.appendChild(strong);
+    }
+  });
+}
+function renderParagraphs(container, text) {
+  container.innerHTML = "";
+  text.split("\n\n").forEach((paragraph) => {
+    const p = document.createElement("p");
+    appendWithHighlight(p, paragraph);
+    container.appendChild(p);
+  });
+}
+function imageUrl(path) {
+  const base = QUIZ_DATA.imageBaseUrl;
+  if (!path || !base) return path;
+  const imageHost = new URL(base).hostname.replace(/^www\./, "");
+  if (location.hostname.replace(/^www\./, "") !== imageHost) return path;
+  return base + path.split("/").pop();
+}
+function setOptionalImage(img, src, alt) {
+  src = imageUrl(src);
+  img.hidden = true;
+  img.onload = () => {
+    img.hidden = false;
+  };
+  img.onerror = () => {
+    img.hidden = true;
+  };
+  img.alt = alt;
+  img.src = src;
+}
+function showScreen(name) {
+  Object.values(screens).forEach((el) => {
+    el.hidden = true;
+  });
+  revealWithAnimation(screens[name]);
+  screens[name].focus();
+  if (quizRoot.host) {
+    quizRoot.host.scrollIntoView();
+  } else {
+    window.scrollTo(0, 0);
+  }
+}
+function revealWithAnimation(el) {
+  el.hidden = false;
+  el.classList.add("is-entering");
+  void el.offsetWidth;
+  el.classList.remove("is-entering");
+}
+function setProgress(steps) {
+  const total = QUIZ_DATA.questions.length * 2;
+  els.progressBar.style.width = `${(steps / total) * 100}%`;
+}
+function renderIntro() {
+  els.introHeading.textContent = QUIZ_DATA.intro.heading;
+  els.introText.textContent = QUIZ_DATA.intro.text;
+  els.btnStart.textContent = QUIZ_DATA.intro.cta;
+  setProgress(0);
+}
+function startQuiz() {
+  state.currentQuestionIndex = 0;
+  state.answers = [];
+  renderQuestion();
+  showScreen("question");
+}
+function createOptionButton(option, index, showImage) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn btn-answer";
+  btn.setAttribute("role", "radio");
+  btn.setAttribute("aria-checked", "false");
+  btn.dataset.index = String(index);
+  const row = document.createElement("span");
+  row.className = "answer-row";
+  const letter = document.createElement("span");
+  letter.className = "answer-letter";
+  letter.setAttribute("aria-hidden", "true");
+  letter.textContent = option.letter;
+  const label = document.createElement("span");
+  label.className = "answer-label";
+  label.textContent = option.label;
+  row.append(letter, label);
+  btn.appendChild(row);
+  if (showImage && option.image) {
+    const img = document.createElement("img");
+    img.className = "answer-image";
+    setOptionalImage(img, option.image, "");
+    btn.appendChild(img);
+  }
+  btn.addEventListener("click", () => selectOption(index));
+  return btn;
+}
+function renderQuestion() {
+  const question = QUIZ_DATA.questions[state.currentQuestionIndex];
+  const total = QUIZ_DATA.questions.length;
+  const current = state.currentQuestionIndex + 1;
+  state.selectedOption = null;
+  els.questionEyebrow.textContent = `Pergunta ${current} de ${total}`;
+  els.questionText.textContent = question.text;
+  els.answerOptions.innerHTML = "";
+  question.options.forEach((option, index) => {
+    els.answerOptions.appendChild(createOptionButton(option, index, question.imagesInOptions));
+  });
+  els.btnConfirm.disabled = true;
+  setProgress(state.currentQuestionIndex * 2);
+  els.progressLabel.textContent = `Pergunta ${current} de ${total}`;
+}
+function selectOption(index) {
+  state.selectedOption = index;
+  els.answerOptions.querySelectorAll(".btn-answer").forEach((btn) => {
+    const isSelected = Number(btn.dataset.index) === index;
+    btn.classList.toggle("is-selected", isSelected);
+    btn.setAttribute("aria-checked", String(isSelected));
+  });
+  els.btnConfirm.disabled = false;
+}
+function confirmAnswer() {
+  if (state.selectedOption === null) return;
+  const question = QUIZ_DATA.questions[state.currentQuestionIndex];
+  const option = question.options[state.selectedOption];
+  state.answers[state.currentQuestionIndex] = state.selectedOption;
+  const isLastQuestion = state.currentQuestionIndex === QUIZ_DATA.questions.length - 1;
+  els.responseEyebrow.textContent = `Pergunta ${state.currentQuestionIndex + 1} de ${QUIZ_DATA.questions.length}`;
+  els.responseChoice.textContent = `Sua resposta: ${option.letter} — ${option.label}`;
+  els.responseHeading.textContent = option.responseTitle;
+  setOptionalImage(els.responseImage, option.image, option.label);
+  renderParagraphs(els.responseText, option.response);
+  els.btnNext.textContent = isLastQuestion ? "Continuar" : "Próxima pergunta";
+  setProgress(state.currentQuestionIndex * 2 + 1);
+  showScreen("response");
+}
+function goToNext() {
+  const isLastQuestion = state.currentQuestionIndex === QUIZ_DATA.questions.length - 1;
+  if (isLastQuestion) {
+    renderCta();
+    return;
+  }
+  state.currentQuestionIndex += 1;
+  renderQuestion();
+  showScreen("question");
+}
+function renderCta() {
+  els.ctaHeading.textContent = QUIZ_DATA.finalCta.heading;
+  els.ctaText.innerHTML = "";
+  appendWithHighlight(els.ctaText, QUIZ_DATA.finalCta.text);
+  els.btnWhatsappLabel.textContent = QUIZ_DATA.finalCta.buttonLabel;
+  els.btnWhatsapp.href = buildWhatsAppUrl(
+    QUIZ_DATA.whatsapp.phone,
+    QUIZ_DATA.whatsapp.messageTemplate,
+    summarizeAnswers(QUIZ_DATA.questions, state.answers)
+  );
+  renderLeadForm();
+  setProgress(QUIZ_DATA.questions.length * 2);
+  showScreen("cta");
+  state.sessionId = createSessionId();
+  sendToSheet(quizSheetFields()).catch(() => {});
+}
+function createSessionId() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+function quizSheetFields() {
+  const fields = { data: new Date().toLocaleString("pt-BR") };
+  QUIZ_DATA.questions.forEach((question, index) => {
+    const option = question.options[state.answers[index]];
+    fields[`pergunta${index + 1}`] = option ? `${option.letter}. ${option.label}` : "";
+  });
+  return fields;
+}
+function sendToSheet(fields) {
+  const endpoint = QUIZ_DATA.leadForm.endpoint;
+  const body = new URLSearchParams({ id: state.sessionId, ...fields });
+  if (!endpoint) {
+    console.warn("leadForm.endpoint não configurado em quiz-data.js; nada enviado.", Object.fromEntries(body));
+    return Promise.resolve();
+  }
+  return fetch(endpoint, { method: "POST", mode: "no-cors", keepalive: true, body });
+}
+function trackWhatsappClick() {
+  sendToSheet({ clicouWhatsapp: "Sim" }).catch(() => {});
+}
+function renderLeadForm() {
+  const config = QUIZ_DATA.leadForm;
+  els.leadHeading.textContent = config.heading;
+  els.leadText.textContent = config.text;
+  els.btnLead.textContent = config.buttonLabel;
+}
+function setLeadMessage(text, type) {
+  els.leadMessage.textContent = text;
+  els.leadMessage.className = `lead-message${type ? ` is-${type}` : ""}`;
+}
+async function submitLead(event) {
+  event.preventDefault();
+  const config = QUIZ_DATA.leadForm;
+  const name = els.leadName.value.trim();
+  const phone = els.leadPhone.value;
+  if (!name) {
+    setLeadMessage("Por favor, preencha seu nome.", "error");
+    els.leadName.focus();
+    return;
+  }
+  if (!isValidPhone(phone)) {
+    setLeadMessage("Confira o número de WhatsApp com DDD.", "error");
+    els.leadPhone.focus();
+    return;
+  }
+  els.btnLead.disabled = true;
+  setLeadMessage("Enviando...", "");
+  try {
+    await sendToSheet({ ...quizSheetFields(), nome: name, whatsapp: normalizePhone(phone) });
+    els.leadForm.classList.add("is-sent");
+    setLeadMessage(config.successMessage, "success");
+  } catch (error) {
+    els.btnLead.disabled = false;
+    setLeadMessage(config.errorMessage, "error");
+  }
+}
+function init() {
+  const logo = quizRoot.querySelector(".quiz-logo");
+  logo.src = imageUrl(logo.dataset.src);
+  renderIntro();
+  showScreen("intro");
+  els.btnStart.addEventListener("click", startQuiz);
+  els.btnConfirm.addEventListener("click", confirmAnswer);
+  els.btnNext.addEventListener("click", goToNext);
+  els.leadForm.addEventListener("submit", submitLead);
+  els.btnWhatsapp.addEventListener("click", trackWhatsappClick);
+  els.leadPhone.addEventListener("input", () => {
+    els.leadPhone.value = formatPhone(els.leadPhone.value);
+  });
+}
+init();
+})();
+</script>
