@@ -1,3 +1,7 @@
+// Onde o quiz está: a página inteira (index.html) ou a área isolada da versão WordPress,
+// que define QUIZ_ROOT antes de carregar este arquivo (ver tools/gerar-wordpress.ps1).
+const quizRoot = typeof QUIZ_ROOT !== "undefined" ? QUIZ_ROOT : document;
+
 const state = {
   currentQuestionIndex: 0,
   answers: [],
@@ -6,39 +10,39 @@ const state = {
 };
 
 const screens = {
-  intro: document.getElementById("screen-intro"),
-  question: document.getElementById("screen-question"),
-  response: document.getElementById("screen-response"),
-  cta: document.getElementById("screen-cta")
+  intro: quizRoot.getElementById("screen-intro"),
+  question: quizRoot.getElementById("screen-question"),
+  response: quizRoot.getElementById("screen-response"),
+  cta: quizRoot.getElementById("screen-cta")
 };
 
 const els = {
-  progressBar: document.getElementById("quiz-progress-bar"),
-  progressLabel: document.getElementById("quiz-progress-label"),
-  introHeading: document.getElementById("intro-heading"),
-  introText: document.getElementById("intro-text"),
-  btnStart: document.getElementById("btn-start"),
-  questionEyebrow: document.getElementById("question-eyebrow"),
-  questionText: document.getElementById("question-text"),
-  answerOptions: document.getElementById("answer-options"),
-  btnConfirm: document.getElementById("btn-confirm"),
-  responseEyebrow: document.getElementById("response-eyebrow"),
-  responseChoice: document.getElementById("response-choice"),
-  responseHeading: document.getElementById("response-heading"),
-  responseImage: document.getElementById("response-image"),
-  responseText: document.getElementById("response-text"),
-  btnNext: document.getElementById("btn-next"),
-  ctaHeading: document.getElementById("cta-heading"),
-  ctaText: document.getElementById("cta-text"),
-  btnWhatsapp: document.getElementById("btn-whatsapp"),
-  btnWhatsappLabel: document.getElementById("btn-whatsapp-label"),
-  leadForm: document.getElementById("lead-form"),
-  leadHeading: document.getElementById("lead-heading"),
-  leadText: document.getElementById("lead-text"),
-  leadName: document.getElementById("lead-name"),
-  leadPhone: document.getElementById("lead-phone"),
-  leadMessage: document.getElementById("lead-message"),
-  btnLead: document.getElementById("btn-lead")
+  progressBar: quizRoot.getElementById("quiz-progress-bar"),
+  progressLabel: quizRoot.getElementById("quiz-progress-label"),
+  introHeading: quizRoot.getElementById("intro-heading"),
+  introText: quizRoot.getElementById("intro-text"),
+  btnStart: quizRoot.getElementById("btn-start"),
+  questionEyebrow: quizRoot.getElementById("question-eyebrow"),
+  questionText: quizRoot.getElementById("question-text"),
+  answerOptions: quizRoot.getElementById("answer-options"),
+  btnConfirm: quizRoot.getElementById("btn-confirm"),
+  responseEyebrow: quizRoot.getElementById("response-eyebrow"),
+  responseChoice: quizRoot.getElementById("response-choice"),
+  responseHeading: quizRoot.getElementById("response-heading"),
+  responseImage: quizRoot.getElementById("response-image"),
+  responseText: quizRoot.getElementById("response-text"),
+  btnNext: quizRoot.getElementById("btn-next"),
+  ctaHeading: quizRoot.getElementById("cta-heading"),
+  ctaText: quizRoot.getElementById("cta-text"),
+  btnWhatsapp: quizRoot.getElementById("btn-whatsapp"),
+  btnWhatsappLabel: quizRoot.getElementById("btn-whatsapp-label"),
+  leadForm: quizRoot.getElementById("lead-form"),
+  leadHeading: quizRoot.getElementById("lead-heading"),
+  leadText: quizRoot.getElementById("lead-text"),
+  leadName: quizRoot.getElementById("lead-name"),
+  leadPhone: quizRoot.getElementById("lead-phone"),
+  leadMessage: quizRoot.getElementById("lead-message"),
+  btnLead: quizRoot.getElementById("btn-lead")
 };
 
 const HIGHLIGHT_NAME = "Dr. Emerson Henrique";
@@ -64,8 +68,21 @@ function renderParagraphs(container, text) {
   });
 }
 
+// Com imageBaseUrl preenchido, troca "assets/quiz/p1-a.jpg" por "<imageBaseUrl>p1-a.jpg",
+// mas só quando o quiz está no mesmo domínio das imagens: a hospedagem do WordPress
+// bloqueia imagens pedidas por outros sites (hotlink). Fora dele (GitHub, computador),
+// usa a pasta assets.
+function imageUrl(path) {
+  const base = QUIZ_DATA.imageBaseUrl;
+  if (!path || !base) return path;
+  const imageHost = new URL(base).hostname.replace(/^www\./, "");
+  if (location.hostname.replace(/^www\./, "") !== imageHost) return path;
+  return base + path.split("/").pop();
+}
+
 // Shows an image only once it loads; a missing file just stays hidden.
 function setOptionalImage(img, src, alt) {
+  src = imageUrl(src);
   img.hidden = true;
   img.onload = () => {
     img.hidden = false;
@@ -83,7 +100,11 @@ function showScreen(name) {
   });
   revealWithAnimation(screens[name]);
   screens[name].focus();
-  window.scrollTo(0, 0);
+  if (quizRoot.host) {
+    quizRoot.host.scrollIntoView();
+  } else {
+    window.scrollTo(0, 0);
+  }
 }
 
 function revealWithAnimation(el) {
@@ -306,6 +327,8 @@ async function submitLead(event) {
 }
 
 function init() {
+  const logo = quizRoot.querySelector(".quiz-logo");
+  logo.src = imageUrl(logo.dataset.src);
   renderIntro();
   showScreen("intro");
 

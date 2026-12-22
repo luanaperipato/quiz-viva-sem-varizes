@@ -3,6 +3,11 @@
 // - Pergunta 1: a foto aparece embaixo de cada opção E na resposta escolhida.
 // - Perguntas 2 e 3: a foto aparece apenas na resposta escolhida.
 const QUIZ_DATA = {
+  // Endereço da pasta onde as imagens estão no WordPress (Mídia), terminando em "/".
+  // Ex.: "https://vivasemvarizes.com.br/wp-content/uploads/2026/12/"
+  // As imagens precisam ter os mesmos nomes (p1-a.jpg, logo-viva-sem-varizes.png...).
+  // Vazio = usa as imagens da pasta assets que vai junto com o quiz.
+  imageBaseUrl: "https://vivasemvarizes.com.br/wp-content/uploads/2026/12/",
   title: "Quiz: O que suas pernas estão tentando lhe dizer?",
   intro: {
     heading: "Você tem varizes?",
